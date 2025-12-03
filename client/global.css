@@ -1,0 +1,201 @@
+/** @import must precede all other statements */
+@import "@solana/wallet-adapter-react-ui/styles.css";
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 280 100% 5.1%;
+    --foreground: 0 0% 100%;
+
+    --card: 280 40% 12%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 280 40% 12%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 280 100% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 186 100% 50%;
+    --secondary-foreground: 0 0% 0%;
+
+    --muted: 280 30% 30%;
+    --muted-foreground: 0 0% 75%;
+
+    --accent: 44 100% 50%;
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 280 40% 20%;
+    --input: 280 40% 20%;
+    --ring: 280 100% 55%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 280 40% 12%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 280 100% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 186 100% 50%;
+    --sidebar-accent-foreground: 0 0% 0%;
+    --sidebar-border: 280 40% 20%;
+    --sidebar-ring: 280 100% 55%;
+  }
+
+  .dark {
+    --background: 280 100% 5.1%;
+    --foreground: 0 0% 100%;
+    --card: 280 40% 12%;
+    --card-foreground: 0 0% 100%;
+    --popover: 280 40% 12%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 280 100% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 186 100% 50%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 280 30% 30%;
+    --muted-foreground: 0 0% 75%;
+    --accent: 44 100% 50%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 280 40% 20%;
+    --input: 280 40% 20%;
+    --ring: 280 100% 55%;
+    --sidebar-background: 280 40% 12%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 280 100% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 186 100% 50%;
+    --sidebar-accent-foreground: 0 0% 0%;
+    --sidebar-border: 280 40% 20%;
+    --sidebar-ring: 280 100% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+  }
+
+  :where(p, span, li, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+@layer components {
+  .glow-primary {
+    @apply text-primary shadow-[0_0_20px_rgba(139,0,255,0.6)];
+  }
+
+  .glow-secondary {
+    @apply text-secondary shadow-[0_0_20px_rgba(0,212,255,0.6)];
+  }
+
+  .glow-accent {
+    @apply text-accent shadow-[0_0_20px_rgba(255,215,0,0.6)];
+  }
+
+  .btn-glow {
+    @apply relative overflow-hidden transition-all duration-300;
+    box-shadow: 0 0 20px rgba(139, 0, 255, 0.4);
+  }
+
+  .btn-glow:hover {
+    box-shadow: 0 0 30px rgba(139, 0, 255, 0.8), inset 0 0 20px rgba(139, 0, 255, 0.2);
+  }
+
+  .btn-glow-secondary {
+    @apply relative overflow-hidden transition-all duration-300;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+  }
+
+  .btn-glow-secondary:hover {
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.8), inset 0 0 20px rgba(0, 212, 255, 0.2);
+  }
+
+  .cosmic-border {
+    @apply border border-primary/30 bg-gradient-to-br from-primary/10 to-secondary/5;
+  }
+
+  .cosmic-card {
+    @apply rounded-lg cosmic-border p-6 backdrop-blur-sm;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+  }
+
+  .neon-text {
+    @apply font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent drop-shadow-[0_0_10px_rgba(139,0,255,0.8)];
+  }
+}
+
+@layer utilities {
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 1;
+      filter: drop-shadow(0 0 10px rgba(139, 0, 255, 0.5));
+    }
+    50% {
+      opacity: 0.8;
+      filter: drop-shadow(0 0 20px rgba(139, 0, 255, 0.8));
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -1000px 0;
+    }
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s infinite;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    background-size: 1000px 100%;
+  }
+}
